@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -8,43 +9,44 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600&display=swap');
 
-* {
-  box-sizing: border-box;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: sans-serif;
-  background: transparent;
-}
-.page {
-  display: none;
-  min-height: 100vh;
-  width: 100%;
-  padding: 0;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: sans-serif;
+      background: transparent;
+    }
 
-.page.active {
-  display: flex;
-}
+    .page {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      padding: 0;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
 
-.envelope-img {
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
-  cursor: pointer;
-}
+    .page.active {
+      display: flex;
+    }
 
-.letter-img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
+    .envelope-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      cursor: pointer;
+    }
+
+    .letter-img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
 
     .hint {
       font-size: 15px;
@@ -55,8 +57,8 @@ body {
 <body>
 
   <!-- เพลงพื้นหลัง -->
-  <audio id="music" loop preload="auto">
-  <source src="m1.mp3" type="audio/mpeg">
+  <audio id="music" autoplay loop preload="auto" playsinline>
+    <source src="m1.mp3" type="audio/mpeg">
   </audio>
 
   <!-- หน้าแรก : ซองจดหมาย -->
@@ -85,17 +87,31 @@ body {
   </section>
 
   <script>
+    const audio = document.getElementById('music');
+
+    // ลองเล่นเพลงทันทีเมื่อเปิดเว็บไซต์
+    window.addEventListener('load', function() {
+      audio.play().catch(error => {
+        console.log('เบราว์เซอร์ยังไม่อนุญาตให้เล่นเพลงอัตโนมัติ');
+      });
+    });
+
+    // เปลี่ยนหน้า
+    function nextPage(number) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+
+      document.getElementById('page' + number).classList.add('active');
+    }
+
+    // เมื่อแตะซองจดหมาย
     function openLetter() {
-  const audio = document.getElementById('music');
+      audio.play().catch(error => {
+        console.log('ไม่สามารถเล่นเพลงได้', error);
+      });
 
-  audio.play().then(() => {
-    console.log('เล่นเพลงสำเร็จ');
-  }).catch(error => {
-    alert('เปิดเพลงไม่สำเร็จ กรุณาตรวจสอบไฟล์เพลงค่ะ');
-    console.log(error);
-  });
-
-  nextPage(2);
+      nextPage(2);
     }
   </script>
 
