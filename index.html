@@ -1,123 +1,131 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Little Gift For You 💗</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Gift For You 💗</title>
 
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600&display=swap');
+<style>
+* { box-sizing: border-box; }
 
-    * {
-      box-sizing: border-box;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f7eee9;
+  color: #795e59;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: sans-serif;
-      background: transparent;
-    }
+.container {
+  width: 100%;
+  max-width: 460px;
+  padding: 24px;
+  text-align: center;
+}
 
-    .page {
-      display: none;
-      min-height: 100vh;
-      width: 100%;
-      padding: 0;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-    }
+h2 {
+  font-size: 23px;
+  font-weight: normal;
+  margin-bottom: 30px;
+}
 
-    .page.active {
-      display: flex;
-    }
+.page {
+  display: none;
+  animation: fade .8s ease;
+}
 
-    .envelope-img {
-      width: 100%;
-      max-width: 100%;
-      height: auto;
-      object-fit: contain;
-      cursor: pointer;
-    }
+.page.active { display: block; }
 
-    .letter-img {
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-    }
+.photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+  border-radius: 5px;
+}
 
-    .hint {
-      font-size: 15px;
-    }
-  </style>
+.envelope {
+  cursor: pointer;
+  transition: transform .3s ease;
+}
+
+.envelope:active { transform: scale(.97); }
+
+.hint {
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-top: 22px;
+  opacity: .7;
+}
+
+button {
+  background: transparent;
+  border: 1px solid #c9aaa3;
+  color: #92716b;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:active { transform: scale(.96); }
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- เพลงพื้นหลัง -->
-  <audio id="music" autoplay loop preload="auto" playsinline>
-    <source src="m1.mp3" type="audio/mpeg">
-  </audio>
+<div class="container">
 
-  <!-- หน้าแรก : ซองจดหมาย -->
+  <h2>A Little Gift For You 💗</h2>
+
   <section class="page active" id="page1">
-
-    <img
-      class="envelope-img"
-      src="p1.png"
-      alt="ซองจดหมาย"
-      onclick="openLetter()"
-    >
-
-    <p class="hint">มีจดหมายถึงพี่ไกด์คนสวย ♡</p>
-
+    <img id="envelope" class="photo envelope" src="p1.png" alt="Envelope">
+    <p class="hint">✉ Tap the envelope to open</p>
   </section>
 
-  <!-- หน้าที่สอง : รูปจิบิพร้อมข้อความ -->
   <section class="page" id="page2">
-
-    <img
-      class="letter-img"
-      src="letter.png"
-      alt=""
-    >
-
+    <img class="photo" src="letter.jpg" alt="My letter">
+    <p class="hint">A little something from my heart ♡</p>
+    <button onclick="goBack()">← Back to envelope</button>
   </section>
 
-  <script>
-    const audio = document.getElementById('music');
+  <audio id="music" src="m1.mp3" loop autoplay></audio>
 
-    // ลองเล่นเพลงเมื่อเปิดเว็บไซต์
-    window.addEventListener('load', function() {
-      audio.play().catch(function(error) {
-        console.log('เบราว์เซอร์บล็อกการเล่นเพลงอัตโนมัติ');
-      });
-    });
+</div>
 
-    // ฟังก์ชันเปลี่ยนหน้า
-    function nextPage(number) {
-      document.querySelectorAll('.page').forEach(function(page) {
-        page.classList.remove('active');
-      });
+<script>
+const music = document.getElementById("music");
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
 
-      const targetPage = document.getElementById('page' + number);
+function playMusic() {
+  music.play().catch(() => {});
+}
 
-      if (targetPage) {
-        targetPage.classList.add('active');
-      }
-    }
+playMusic();
+document.addEventListener("click", playMusic, { once: true });
 
-    // ฟังก์ชันเปิดจดหมาย
-    function openLetter() {
-      audio.play().catch(function(error) {
-        console.log('ไม่สามารถเล่นเพลงได้', error);
-      });
+document.getElementById("envelope").addEventListener("click", () => {
+  page1.classList.remove("active");
+  page2.classList.add("active");
+  playMusic();
+});
 
-      nextPage(2);
-    }
-  </script>
+function goBack() {
+  page2.classList.remove("active");
+  page1.classList.add("active");
+}
+</script>
 
 </body>
 </html>
