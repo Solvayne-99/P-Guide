@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Gift For You 💗</title>
-
+<title>A Little Gift For You 🩵​</title>
 <style>
 * { box-sizing: border-box; }
 
 body {
+  overflow-x: hidden;
   margin: 0;
   min-height: 100vh;
-  background: #f7eee9;
-  color: #795e59;
+  background-color: #eef7ff;
+  background-image: radial-gradient(#b9dcf7 2px, transparent 2px);
+  background-size: 26px 26px;
+  color: #55728f;
   font-family: Georgia, serif;
   display: flex;
   justify-content: center;
@@ -20,73 +22,109 @@ body {
 }
 
 .container {
-  width: 100%;
+  width: calc(100% - 24px);
   max-width: 460px;
+  margin: 12px;
   padding: 24px;
   text-align: center;
+  background: #fbfdff;
+  border: 3px dashed #a9d2f3;
+  border-radius: 28px;
 }
 
 h2 {
   font-size: 23px;
   font-weight: normal;
-  margin-bottom: 30px;
+  margin: 0 0 20px;
 }
 
-.page {
-  display: none;
-  animation: fade .8s ease;
+h2::before {
+  content: "🐰🩵";
+  display: block;
+  font-size: 34px;
+  margin-bottom: 6px;
 }
 
+.page { display: none; animation: fade .8s ease; }
 .page.active { display: block; }
+
+.page::before,
+.page::after {
+  content: "✨ 🩵 ⭐ 🐰 ⭐ 🩵 ✨";
+  display: block;
+  margin: 12px 0;
+  color: #6fa8d6;
+  animation: twinkle 1.5s ease-in-out infinite;
+}
+.page::after { animation-delay: .75s; }
 
 .photo {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: contain;
   display: block;
-  border-radius: 5px;
+  padding: 10px;
+  background: white;
+  border: 2px solid #b9dcf7;
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(90, 150, 200, .2);
 }
 
-.envelope {
-  cursor: pointer;
-  transition: transform .3s ease;
-}
-
+.envelope { cursor: pointer; transition: transform .3s ease; }
 .envelope:active { transform: scale(.97); }
 
 .hint {
   font-size: 13px;
   letter-spacing: 1px;
   margin-top: 22px;
-  opacity: .7;
+  animation: bounce 1.6s ease-in-out infinite;
 }
 
 button {
   background: transparent;
-  border: 1px solid #c9aaa3;
-  color: #92716b;
+  border: 1px solid #a9d2f3;
+  color: #55728f;
   padding: 12px 25px;
   border-radius: 25px;
   font-family: inherit;
   font-size: 14px;
   cursor: pointer;
-  margin-top: 20px;
+  margin-top: 8px;
 }
-
 button:active { transform: scale(.96); }
 
 @keyframes fade {
   from { opacity: 0; transform: translateY(15px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes bounce {
+  50% { transform: translateY(-5px); }
+}
+@keyframes twinkle {
+  50% {
+    opacity: .5;
+    text-shadow: 0 0 10px #fff, 0 0 16px #8ecbff;
+    transform: scale(1.06);
+  }
+}
+.page, h2 { position: relative; z-index: 2; }
+.star {
+  position: fixed;
+  top: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .6;
+  animation: float linear infinite;
+}
+@keyframes float {
+  to { transform: translate(40px, -115vh) rotate(360deg); }
+}
 </style>
 </head>
-
 <body>
 
 <div class="container">
-
-  <h2>A Little Gift For You 💗</h2>
+  <h2>A Little Gift For You 🩵​</h2>
 
   <section class="page active" id="page1">
     <img id="envelope" class="photo envelope" src="p1.png" alt="Envelope">
@@ -100,7 +138,6 @@ button:active { transform: scale(.96); }
   </section>
 
   <audio id="music" src="m1.mp3" loop autoplay></audio>
-
 </div>
 
 <script>
@@ -125,7 +162,17 @@ function goBack() {
   page2.classList.remove("active");
   page1.classList.add("active");
 }
-</script>
 
+for (let i = 0; i < 10; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  star.textContent = ["⭐", "✨", "🌟"][i % 3];
+  star.style.left = Math.random() * 92 + "vw";
+  star.style.fontSize = 10 + Math.random() * 8 + "px";
+  star.style.animationDuration = 12 + Math.random() * 8 + "s";
+  star.style.animationDelay = -Math.random() * 15 + "s";
+  document.body.appendChild(star);
+}
+</script>
 </body>
 </html>
